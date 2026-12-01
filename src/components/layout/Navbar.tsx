@@ -1,23 +1,20 @@
 // src/components/layout/Navbar.tsx
 
 import { Link } from "react-router-dom";
-import { Zap } from "lucide-react";
+import logoImage from "../../assets/logo.png"; 
 
 export default function Navbar() {
   return (
     <nav className="fixed top-0 w-full border-b border-border bg-background/80 backdrop-blur-md z-50">
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
         
-        {/* Logo & Brand */}
-        <Link to="/" className="flex items-center gap-2 md:gap-3 group">
-          <div className="relative">
-            <Zap className="text-accent group-hover:scale-110 transition-transform" size={24} />
-            <div className="absolute inset-0 bg-accent/20 blur-md rounded-full -z-10" />
-          </div>
-          <span className="font-bold text-lg md:text-xl tracking-tight">TradingPulse</span>
-          <span className="hidden sm:inline-block text-[10px] font-bold bg-accent/10 text-accent border border-accent/20 px-2 py-0.5 rounded-sm uppercase tracking-wider">
-            PRO
-          </span>
+        {/* Logo Section */}
+        <Link to="/" className="flex items-center h-full py-2">
+            <img 
+                src={logoImage} 
+                alt="TradingPulse" 
+                className="h-10 md:h-14 w-auto object-contain" 
+            />
         </Link>
 
         {/* Desktop Navigation */}
@@ -32,7 +29,7 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* CTA Button & Mobile Menu */}
+        {/* CTA Buttons */}
         <div className="flex items-center gap-4">
           <Link 
             to="/login" 
