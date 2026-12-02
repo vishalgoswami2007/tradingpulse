@@ -2,29 +2,11 @@
 
 import { Link } from "react-router-dom";
 import { ArrowRight, PlayCircle, ShieldCheck } from "lucide-react";
-import { useEffect, useState } from "react";
+import { LiveTerminal } from "../animations/LiveTerminal"; // <-- Naya import
 
 export function Hero() {
-  const [logs, setLogs] = useState<string[]>([]);
-  const stocks = ["NIFTY50", "BTC/USDT", "ETH/USDT", "BANKNIFTY", "SOL/USDT", "RELIANCE"];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const stock = stocks[Math.floor(Math.random() * stocks.length)];
-      const isBreakout = Math.random() > 0.7;
-      setLogs((prev) => [
-        isBreakout 
-          ? `🚨 BREAKOUT: ${stock} | Vol: 3.2x | RSI: 68` 
-          : `Scanning ${stock}... Normal`,
-        ...prev.slice(0, 4)
-      ]);
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-4 md:px-6 overflow-hidden">
-      
       {/* Background Glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-150 md:w-200 h-100 bg-accent/5 blur-[120px] rounded-full pointer-events-none" />
 
@@ -32,7 +14,6 @@ export function Hero() {
         
         {/* Left Side: Text & CTAs */}
         <div className="text-center lg:text-left">
-          {/* Trust Badge */}
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-border text-xs md:text-sm text-muted mb-6">
             <ShieldCheck size={16} className="text-accent" />
             <span>Trusted by 500+ Active Traders</span>
@@ -47,7 +28,6 @@ export function Hero() {
             TradingPulse scans 500+ stocks and crypto assets every 60 seconds. Get instant, rule-based Telegram alerts on volume spikes and RSI crossovers—24/7.
           </p>
 
-          {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
             <Link 
               to="/signup" 
@@ -63,7 +43,6 @@ export function Hero() {
             </Link>
           </div>
 
-          {/* Micro-Trust Indicators */}
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs md:text-sm text-muted">
             <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 bg-accent rounded-full" /> No Credit Card Required</span>
             <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 bg-accent rounded-full" /> 7-Day Free Access</span>
@@ -71,34 +50,13 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right Side: Scanner Visual (Mobile pe neeche dikhega) */}
+        {/* Right Side: Live Terminal */}
         <div className="flex justify-center lg:justify-end w-full">
-          <div className="w-full max-w-md bg-card border border-border rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden">
-            {/* Terminal Header */}
-            <div className="flex items-center justify-between mb-4 pb-4 border-b border-border">
-              <div className="flex gap-1.5">
-                <div className="w-2.5 h-2.5 rounded-full bg-danger/80" />
-                <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-                <div className="w-2.5 h-2.5 rounded-full bg-accent/80" />
-              </div>
-              <span className="text-[10px] font-mono text-muted uppercase tracking-widest">Pulse_Engine_v1.0</span>
-            </div>
-
-            {/* Live Feed Logs */}
-            <div className="font-mono text-xs md:text-sm space-y-3 h-55 flex flex-col justify-end overflow-hidden">
-              <div className="text-muted flex items-center gap-2 mb-2">
-                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                System initialized. Scanning top 500 assets...
-              </div>
-              {logs.map((log, i) => (
-                <div 
-                  key={i} 
-                  className={`${log.includes("BREAKOUT") ? "text-accent font-bold" : "text-muted"} transition-all duration-300`}
-                  style={{ opacity: 1 - (i * 0.15) }}
-                >
-                  {log}
-                </div>
-              ))}
+          <div className="w-full max-w-md relative">
+            {/* Terminal Glow */}
+            <div className="absolute -inset-1 bg-linear-to-r from-accent/20 to-accent/5 blur-xl rounded-3xl opacity-30" />
+            <div className="relative">
+              <LiveTerminal />
             </div>
           </div>
         </div>
