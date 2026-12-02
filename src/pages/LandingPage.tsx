@@ -6,7 +6,7 @@ import { Hero } from "../components/landing/Hero";
 import { Features } from "../components/landing/Features";
 import { HowItWorks } from "../components/landing/HowItWorks";
 import { LivePreview } from "../components/landing/LivePreview";
-import { Pricing } from "../components/landing/Pricing";
+import { Ecosystem } from "../components/landing/Ecosystem";
 
 export default function LandingPage() {
   return (
@@ -17,7 +17,7 @@ export default function LandingPage() {
         <Features />
         <HowItWorks />
         <LivePreview />
-        <Pricing />
+        <Ecosystem />
       </main>
       <Footer />
     </div>
