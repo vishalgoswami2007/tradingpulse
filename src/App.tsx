@@ -15,6 +15,11 @@ import WebhookApiPage from "./pages/WebhookApiPage";
 import TermsOfServicePage from "./pages/TermsOfServicePage.tsx";
 import RiskDisclosurePage from "./pages/RiskDisclosurePage.tsx";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage.tsx";
+import RefundPolicyPage from "./pages/RefundPolicyPage.tsx";
+import CookiePreferencesPage from "./pages/CookiePreferencesPage.tsx";
+import AboutPage from "./pages/AboutPage.tsx";
+import AffiliatePage from "./pages/AffiliatePage.tsx";
+
 
 export default function App() {
   return (
@@ -31,9 +36,13 @@ export default function App() {
        <Route path="/forgotPassword" element={<ForgotPasswordPage />} />
        <Route path="/telegram-bot" element={<TelegramIntegrationPage />} />
        <Route path="/api-docs" element={<WebhookApiPage />} />
-         <Route path="/terms" element={<TermsOfServicePage />} />
-          <Route path="/risk-disclosure" element={<RiskDisclosurePage />} />
-        <Route path="/privacy" element={<PrivacyPolicyPage />} />  
+       <Route path="/terms" element={<TermsOfServicePage />} />
+       <Route path="/risk-disclosure" element={<RiskDisclosurePage />} />
+      <Route path="/privacy" element={<PrivacyPolicyPage />} />  
+        <Route path="/refund-policy" element={<RefundPolicyPage />} />  
+        <Route path="/cookies" element={<CookiePreferencesPage />} />  
+          <Route path="/about" element={<AboutPage />} />  
+         <Route path="/affiliates" element={<AffiliatePage />} />  
       </Routes>
     </BrowserRouter>
   );
