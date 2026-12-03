@@ -7,6 +7,13 @@ import PricingPage from "./pages/PricingPage";
 import WallOfWinsPage from "./pages/WallOfWinsPage";
 import MarketIntelligencePage from "./pages/MarketIntelligencePage";
 import LiveTerminalPage from "./pages/LiveTerminalPage";
+import SignupPage from "./pages/SignupPage";
+import LoginPage from "./pages/LoginPage"
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
+import TelegramIntegrationPage from "./pages/TelegramIntegrationPage";
+import WebhookApiPage from "./pages/WebhookApiPage";
+import TermsOfServicePage from "./pages/TermsOfServicePage.tsx";
+import RiskDisclosurePage from "./pages/RiskDisclosurePage.tsx";
 
 export default function App() {
   return (
@@ -18,6 +25,13 @@ export default function App() {
        <Route path="/wall-of-wins" element={<WallOfWinsPage />} />
        <Route path="/market-intelligence" element={<MarketIntelligencePage />} />
        <Route path="/live-terminal" element={<LiveTerminalPage />} />
+       <Route path="/signup" element={<SignupPage />} />
+       <Route path="/login" element={<LoginPage />} />
+       <Route path="/forgotPassword" element={<ForgotPasswordPage />} />
+       <Route path="/telegram-bot" element={<TelegramIntegrationPage />} />
+       <Route path="/api-docs" element={<WebhookApiPage />} />
+         <Route path="/terms" element={<TermsOfServicePage />} />
+          <Route path="/risk-disclosure" element={<RiskDisclosurePage />} />
       </Routes>
     </BrowserRouter>
   );
