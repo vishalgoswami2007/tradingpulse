@@ -6,7 +6,7 @@ import { LiveTerminal } from "../animations/LiveTerminal"; // <-- Naya import
 
 export function Hero() {
   return (
-    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-4 md:px-6 overflow-hidden">
+    <section className="relative pt-4 pb-16 md:pt-34 md:pb-32 px-4 md:px-6 overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-150 md:w-200 h-100 bg-accent/5 blur-[120px] rounded-full pointer-events-none" />
 

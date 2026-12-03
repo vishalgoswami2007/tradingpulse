@@ -7,6 +7,7 @@ import { Features } from "../components/landing/Features";
 import { HowItWorks } from "../components/landing/HowItWorks";
 import { LivePreview } from "../components/landing/LivePreview";
 import { Ecosystem } from "../components/landing/Ecosystem";
+import { FinalCTA } from "../components/landing/FinalCTA";
 
 export default function LandingPage() {
   return (
@@ -18,6 +19,7 @@ export default function LandingPage() {
         <HowItWorks />
         <LivePreview />
         <Ecosystem />
+        <FinalCTA/>
       </main>
       <Footer />
     </div>
