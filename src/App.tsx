@@ -6,6 +6,7 @@ import PlatformPage from "./pages/PlatformPage";
 import PricingPage from "./pages/PricingPage";
 import WallOfWinsPage from "./pages/WallOfWinsPage";
 import MarketIntelligencePage from "./pages/MarketIntelligencePage";
+import LiveTerminalPage from "./pages/LiveTerminalPage";
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
        <Route path="/pricing" element={<PricingPage />} />
        <Route path="/wall-of-wins" element={<WallOfWinsPage />} />
        <Route path="/market-intelligence" element={<MarketIntelligencePage />} />
+       <Route path="/live-terminal" element={<LiveTerminalPage />} />
       </Routes>
     </BrowserRouter>
   );
