@@ -14,6 +14,7 @@ import TelegramIntegrationPage from "./pages/TelegramIntegrationPage";
 import WebhookApiPage from "./pages/WebhookApiPage";
 import TermsOfServicePage from "./pages/TermsOfServicePage.tsx";
 import RiskDisclosurePage from "./pages/RiskDisclosurePage.tsx";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage.tsx";
 
 export default function App() {
   return (
@@ -32,6 +33,7 @@ export default function App() {
        <Route path="/api-docs" element={<WebhookApiPage />} />
          <Route path="/terms" element={<TermsOfServicePage />} />
           <Route path="/risk-disclosure" element={<RiskDisclosurePage />} />
+        <Route path="/privacy" element={<PrivacyPolicyPage />} />  
       </Routes>
     </BrowserRouter>
   );
