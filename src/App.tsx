@@ -19,6 +19,9 @@ import RefundPolicyPage from "./pages/RefundPolicyPage.tsx";
 import CookiePreferencesPage from "./pages/CookiePreferencesPage.tsx";
 import AboutPage from "./pages/AboutPage.tsx";
 import AffiliatePage from "./pages/AffiliatePage.tsx";
+import SecurityPage from "./pages/SecurityPage.tsx";
+import ContactPage from "./pages/ContactPage.tsx";
+import CareersPage from "./pages/CareersPage.tsx";
 
 
 export default function App() {
@@ -27,23 +30,29 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/platform" element={<PlatformPage />} />
-       <Route path="/pricing" element={<PricingPage />} />
-       <Route path="/wall-of-wins" element={<WallOfWinsPage />} />
-       <Route path="/market-intelligence" element={<MarketIntelligencePage />} />
-       <Route path="/live-terminal" element={<LiveTerminalPage />} />
-       <Route path="/signup" element={<SignupPage />} />
-       <Route path="/login" element={<LoginPage />} />
-       <Route path="/forgotPassword" element={<ForgotPasswordPage />} />
-       <Route path="/telegram-bot" element={<TelegramIntegrationPage />} />
-       <Route path="/api-docs" element={<WebhookApiPage />} />
-       <Route path="/terms" element={<TermsOfServicePage />} />
-       <Route path="/risk-disclosure" element={<RiskDisclosurePage />} />
-      <Route path="/privacy" element={<PrivacyPolicyPage />} />  
+        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/wall-of-wins" element={<WallOfWinsPage />} />
+        <Route path="/market-intelligence" element={<MarketIntelligencePage />} />
+        <Route path="/live-terminal" element={<LiveTerminalPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/forgotPassword" element={<ForgotPasswordPage />} />
+        <Route path="/telegram-bot" element={<TelegramIntegrationPage />} />
+        <Route path="/api-docs" element={<WebhookApiPage />} />
+        <Route path="/terms" element={<TermsOfServicePage />} />
+        <Route path="/risk-disclosure" element={<RiskDisclosurePage />} />
+        <Route path="/privacy" element={<PrivacyPolicyPage />} />  
         <Route path="/refund-policy" element={<RefundPolicyPage />} />  
         <Route path="/cookies" element={<CookiePreferencesPage />} />  
-          <Route path="/about" element={<AboutPage />} />  
-         <Route path="/affiliates" element={<AffiliatePage />} />  
+        <Route path="/about" element={<AboutPage />} />  
+        <Route path="/affiliates" element={<AffiliatePage />} />  
+        <Route path="/security" element={<SecurityPage />} /> 
+        <Route path="/contact" element={<ContactPage />} />  
+         <Route path="/careers" element={<CareersPage />} />  
+
+
       </Routes>
     </BrowserRouter>
   );
 }
+
