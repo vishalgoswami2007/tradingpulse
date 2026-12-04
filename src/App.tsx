@@ -30,6 +30,7 @@ import NseScannerPage from "./pages/NseScannerPage.tsx";
 import BankniftyScannerPage from "./pages/BankniftyScannerPage.tsx";
 import CryptoScannerPage from "./pages/CryptoScannerPage.tsx";
 import RsiDivergenceScannerPage from "./pages/RsiDivergenceScannerPage.tsx";
+import UnusualVolumeRadarPage from "./pages/UnusualVolumeRadarPage.tsx";
 
 export default function App() {
   return (
@@ -64,6 +65,7 @@ export default function App() {
         <Route path="/scanners/banknifty" element={<BankniftyScannerPage />} />
         <Route path="/scanners/crypto" element={<CryptoScannerPage />} />
         <Route path="/scanners/rsi" element={<RsiDivergenceScannerPage />} />
+        <Route path="/scanners/volume" element={<UnusualVolumeRadarPage />} />
       </Routes>
     </BrowserRouter>
   );
