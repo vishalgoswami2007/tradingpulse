@@ -27,6 +27,7 @@ import TradingPlaybooksPage from "./pages/TradingPlaybooksPage.tsx";
 import SystemChangelogPage from "./pages/SystemChangelogPage.tsx";
 import HelpFaqsPage from "./pages/HelpFaqsPage.tsx";
 import NseScannerPage from "./pages/NseScannerPage.tsx";
+import BankniftyScannerPage from "./pages/BankniftyScannerPage.tsx";
 
 export default function App() {
   return (
@@ -58,6 +59,7 @@ export default function App() {
        < Route path="/changelog" element={<SystemChangelogPage />} />  
         < Route path="/support" element={< HelpFaqsPage/>} />  
         <Route path="/scanners/nse" element={<NseScannerPage />} />
+        <Route path="/scanners/banknifty" element={<BankniftyScannerPage />} />
       </Routes>
     </BrowserRouter>
   );
