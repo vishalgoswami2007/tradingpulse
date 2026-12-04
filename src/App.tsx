@@ -22,7 +22,11 @@ import AffiliatePage from "./pages/AffiliatePage.tsx";
 import SecurityPage from "./pages/SecurityPage.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
 import CareersPage from "./pages/CareersPage.tsx";
-
+import DocsPage from "./pages/DocsPage.tsx";
+import TradingPlaybooksPage from "./pages/TradingPlaybooksPage.tsx";
+import SystemChangelogPage from "./pages/SystemChangelogPage.tsx";
+import HelpFaqsPage from "./pages/HelpFaqsPage.tsx";
+import NseScannerPage from "./pages/NseScannerPage.tsx";
 
 export default function App() {
   return (
@@ -48,9 +52,12 @@ export default function App() {
         <Route path="/affiliates" element={<AffiliatePage />} />  
         <Route path="/security" element={<SecurityPage />} /> 
         <Route path="/contact" element={<ContactPage />} />  
-         <Route path="/careers" element={<CareersPage />} />  
-
-
+        <Route path="/careers" element={<CareersPage />} />  
+        <Route path="/docs" element={<DocsPage />} />  
+        <Route path="/guides" element={<TradingPlaybooksPage />} />  
+       < Route path="/changelog" element={<SystemChangelogPage />} />  
+        < Route path="/support" element={< HelpFaqsPage/>} />  
+        <Route path="/scanners/nse" element={<NseScannerPage />} />
       </Routes>
     </BrowserRouter>
   );
