@@ -1,6 +1,6 @@
 // src/pages/Dashboard/components/KPICard.tsx
 
-import { LucideIcon } from "lucide-react";
+
 
 interface KPICardProps {
   title: string;
