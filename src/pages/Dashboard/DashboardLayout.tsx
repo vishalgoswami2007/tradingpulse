@@ -50,14 +50,9 @@ export default function DashboardLayout() {
         `}
       >
         {/* Sidebar Header (Logo) */}
-        <div className="h-16 flex items-center justify-between px-4 border-b border-white/10 shrink-0">
-          <Link to="/" className={`flex items-center gap-2 overflow-hidden ${!sidebarOpen && "justify-center w-full"}`}>
-            <img src={logo} alt="TradingPulse" className="h-7 w-auto object-contain shrink-0" />
-            {sidebarOpen && (
-              <span className="text-base font-bold tracking-tight whitespace-nowrap">
-                Trading<span className="text-emerald-400">Pulse</span>
-              </span>
-            )}
+        <div className="h-15 flex items-center justify-between px-4 border-b border-white/10 shrink-0">
+          <Link to="/" className={`flex items-center  gap-2 overflow-hidden ${!sidebarOpen && "justify-center w-full"}`}>
+            <img src={logo} alt="TradingPulse" className="h-25 w-38 object-contain shrink-0" />
           </Link>
           
           {/* Mobile Close Button */}
