@@ -32,6 +32,15 @@ import CryptoScannerPage from "./pages/CryptoScannerPage.tsx";
 import RsiDivergenceScannerPage from "./pages/RsiDivergenceScannerPage.tsx";
 import UnusualVolumeRadarPage from "./pages/UnusualVolumeRadarPage.tsx";
 
+
+import DashboardLayout from "./pages/Dashboard/DashboardLayout";
+import Overview from "./pages/Dashboard/Overview";
+import Scanner from "./pages/Dashboard/Scanner";
+import AlertHistory from "./pages/Dashboard/AlertHistory";
+import Watchlist from "./pages/Dashboard/Watchlist";
+import Settings from "./pages/Dashboard/Settings";
+import Billing from "./pages/Dashboard/Billing";
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -66,6 +75,17 @@ export default function App() {
         <Route path="/scanners/crypto" element={<CryptoScannerPage />} />
         <Route path="/scanners/rsi" element={<RsiDivergenceScannerPage />} />
         <Route path="/scanners/volume" element={<UnusualVolumeRadarPage />} />
+
+
+       <Route path="/dashboard" element={<DashboardLayout />}>
+          <Route index element={<Overview />} />
+          <Route path="scanner" element={<Scanner />} />
+          <Route path="history" element={<AlertHistory />} />
+          <Route path="watchlist" element={<Watchlist />} />
+          <Route path="settings" element={<Settings />} />
+          <Route path="billing" element={<Billing />} />
+        </Route>
+
       </Routes>
     </BrowserRouter>
   );
