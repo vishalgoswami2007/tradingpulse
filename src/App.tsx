@@ -44,6 +44,7 @@ import Billing from "./pages/Dashboard/Billing";
 
 import ScrollToTop from "./components/ScrollToTop.tsx";
 import NotFoundPage from "./pages/NotFoundPage.tsx";
+import ProtectedRoute from "./components/ProtectedRoute.tsx";
 
 export default function App() {
   return (
@@ -81,7 +82,7 @@ export default function App() {
         <Route path="/scanners/rsi" element={<RsiDivergenceScannerPage />} />
         <Route path="/scanners/volume" element={<UnusualVolumeRadarPage />} />
 
-
+       <Route element={<ProtectedRoute />}>
        <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<Overview />} />
           <Route path="scanner" element={<Scanner />} />
@@ -90,7 +91,7 @@ export default function App() {
           <Route path="settings" element={<Settings />} />
           <Route path="billing" element={<Billing />} />
         </Route>
-
+    </Route>
         <Route path="*" element={<NotFoundPage />} />
 
       </Routes>
