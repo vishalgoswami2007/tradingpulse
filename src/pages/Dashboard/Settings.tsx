@@ -1,6 +1,7 @@
 // src/pages/Dashboard/Settings.tsx
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   User,
@@ -9,6 +10,7 @@ import {
   Send,
   Bell,
   Shield,
+  ShieldAlert,
   CheckCircle2,
   Copy,
   Zap,
@@ -16,9 +18,13 @@ import {
   Eye,
   EyeOff,
   AlertCircle,
+  FileText,
+  Download,
+  ExternalLink,
+  Trash2,
 } from "lucide-react";
 
-type Tab = "profile" | "telegram" | "notifications" | "security";
+type Tab = "profile" | "telegram" | "notifications" | "security" | "privacy_legal";
 
 export default function Settings() {
   const [activeTab, setActiveTab] = useState<Tab>("profile");
@@ -63,11 +69,26 @@ export default function Settings() {
     navigator.clipboard.writeText(text);
   };
 
+  const handleExportUserData = () => {
+    const payload = {
+      user: { fullName, email, plan: "Pro Member" },
+      telegram: { handle: telegramHandle, connected: isTelegramConnected },
+      exportedAt: new Date().toISOString(),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "tradingpulse_account_data.json";
+    a.click();
+  };
+
   const tabs = [
     { id: "profile" as Tab, label: "Profile", icon: User },
     { id: "telegram" as Tab, label: "Telegram Bot", icon: Send },
     { id: "notifications" as Tab, label: "Notifications", icon: Bell },
     { id: "security" as Tab, label: "Security", icon: Shield },
+    { id: "privacy_legal" as Tab, label: "Privacy & Legal", icon: FileText },
   ];
 
   return (
@@ -381,6 +402,64 @@ export default function Settings() {
                 <p className="text-[11px] text-zinc-500 mb-3">Permanently delete your account and all associated data.</p>
                 <button className="px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-sm font-semibold text-rose-400 transition-colors">
                   Delete Account
+                </button>
+              </div>
+            </motion.div>
+          )}
+
+          {/* PRIVACY & LEGAL TAB (5th Tab - Naya) */}
+          {activeTab === "privacy_legal" && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
+              
+              {/* Section A: Legal Agreements */}
+              <div>
+                <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+                  <div>
+                    <h3 className="text-lg font-bold text-white">Terms, Policies & Compliance</h3>
+                    <p className="text-xs text-zinc-400 mt-0.5">Review the legal frameworks governing your account.</p>
+                  </div>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3" /> ALL ACCEPTED
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  {[
+                    { title: "Terms of Service", meta: "Version 2.4 • Accepted on Dec 01, 2026", href: "/terms" },
+                    { title: "Privacy Policy (DPDP Act & GDPR Aligned)", meta: "Zero-Broker Credential Guarantee • v2.4", href: "/privacy" },
+                    { title: "SEBI / F&O & Crypto Risk Disclosure", meta: "Acknowledged • Non-Advisory Software Notice", href: "/risk-disclosure" },
+                    { title: "Subscription Refund & Cancellation Policy", meta: "7-Day Free Trial & Billing Rules • v2.4", href: "/refund-policy" },
+                    { title: "Cookie & Telemetry Preferences", meta: "Manage browser session & analytics storage", href: "/cookies" },
+                  ].map((doc) => (
+                    <Link key={doc.title} to={doc.href} className="flex items-center justify-between p-3.5 rounded-xl bg-[#050706] border border-white/10 hover:border-emerald-500/30 transition-colors group">
+                      <div>
+                        <p className="text-xs font-semibold text-white group-hover:text-emerald-300 transition-colors">{doc.title}</p>
+                        <p className="text-[10px] text-zinc-500 font-mono mt-0.5">{doc.meta}</p>
+                      </div>
+                      <ExternalLink className="w-3.5 h-3.5 text-zinc-600 group-hover:text-emerald-400 transition-colors" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Section B: Data & Privacy Controls */}
+              <div className="pt-6 border-t border-white/10">
+                <div className="mb-4">
+                  <h3 className="text-lg font-bold text-white flex items-center gap-2"><Shield className="w-4 h-4 text-emerald-400" /> Data & Privacy Controls</h3>
+                  <p className="text-xs text-zinc-400 mt-0.5">Download a complete machine-readable copy of your account data.</p>
+                </div>
+
+                <button onClick={handleExportUserData} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition-colors">
+                  <Download className="w-3.5 h-3.5 text-emerald-400" /> Download My Data (JSON)
+                </button>
+              </div>
+
+              {/* Section C: Danger Zone */}
+              <div className="pt-6 border-t border-rose-500/20">
+                <h3 className="text-lg font-bold text-rose-400 flex items-center gap-2"><ShieldAlert className="w-4 h-4" /> Danger Zone</h3>
+                <p className="text-xs text-zinc-400 mt-1 mb-4">Permanently deletes your watchlists, scanner rules, and unlinks your Telegram ID immediately.</p>
+                <button onClick={() => alert("Account deletion requires email confirmation.")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-xs font-mono font-semibold text-rose-300 transition-colors">
+                  <Trash2 className="w-3.5 h-3.5" /> Delete Account & Purge Data
                 </button>
               </div>
             </motion.div>
