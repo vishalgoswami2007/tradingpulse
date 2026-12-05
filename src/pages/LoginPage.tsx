@@ -58,8 +58,13 @@ export default function LoginPage() {
     if (!canLogin) return;
     setLoading(true);
     await new Promise((r) => setTimeout(r, 1200));
+    
+   
+    localStorage.setItem("token", "dummy-jwt-token-for-testing");
+    localStorage.setItem("user", JSON.stringify({ name: "Vishal Goswami", Mail }));
+    
     setLoading(false);
-    navigate("/terminal");
+    navigate("/dashboard"); // <-- Dashboard pe redirect
   };
 
   const handleReset = async (e: React.FormEvent) => {
