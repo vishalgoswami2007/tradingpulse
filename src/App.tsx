@@ -40,7 +40,10 @@ import AlertHistory from "./pages/Dashboard/AlertHistory";
 import Watchlist from "./pages/Dashboard/Watchlist";
 import Settings from "./pages/Dashboard/Settings";
 import Billing from "./pages/Dashboard/Billing";
+
+
 import ScrollToTop from "./components/ScrollToTop.tsx";
+import NotFoundPage from "./pages/NotFoundPage.tsx";
 
 export default function App() {
   return (
@@ -86,6 +89,8 @@ export default function App() {
           <Route path="watchlist" element={<Watchlist />} />
           <Route path="settings" element={<Settings />} />
           <Route path="billing" element={<Billing />} />
+
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
 
       </Routes>
