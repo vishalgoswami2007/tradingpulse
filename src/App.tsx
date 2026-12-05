@@ -40,10 +40,12 @@ import AlertHistory from "./pages/Dashboard/AlertHistory";
 import Watchlist from "./pages/Dashboard/Watchlist";
 import Settings from "./pages/Dashboard/Settings";
 import Billing from "./pages/Dashboard/Billing";
+import ScrollToTop from "./components/ScrollToTop.tsx";
 
 export default function App() {
   return (
     <BrowserRouter>
+    <ScrollToTop />
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/platform" element={<PlatformPage />} />
