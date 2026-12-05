@@ -89,9 +89,9 @@ export default function App() {
           <Route path="watchlist" element={<Watchlist />} />
           <Route path="settings" element={<Settings />} />
           <Route path="billing" element={<Billing />} />
-
-          <Route path="*" element={<NotFoundPage />} />
         </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
 
       </Routes>
     </BrowserRouter>
